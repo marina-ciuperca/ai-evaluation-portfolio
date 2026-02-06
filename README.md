@@ -66,7 +66,7 @@ ai-evaluation-portfolio/
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/ai-evaluation-portfolio.git
+git clone https://github.com/marina-ciuperca/ai-evaluation-portfolio.git
 cd ai-evaluation-portfolio
 ```
 
