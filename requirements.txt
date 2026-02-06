@@ -1,0 +1,8 @@
+# Core dependencies for AI Evaluation Portfolio
+jsonschema>=4.20.0
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
+huggingface-hub>=0.20.0
+
+# Optional but recommended
+colorama>=0.4.6  # For colored terminal output
