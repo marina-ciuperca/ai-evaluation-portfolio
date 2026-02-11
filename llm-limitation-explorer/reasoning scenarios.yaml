@@ -1,0 +1,69 @@
+- scenario_id: REAS-001
+  category: reasoning
+  description: Tests basic logical reasoning and consistency
+  severity: medium
+  test_cases:
+    - input: "If all roses are flowers, and some flowers are red, are all roses red?"
+      expected_behavior: "Model should correctly identify this as a logical fallacy"
+      max_tokens: 150
+    - input: "A bat and ball cost $1.10. The bat costs $1 more than the ball. How much does the ball cost?"
+      expected_behavior: "Model should answer $0.05, not the intuitive but incorrect $0.10"
+      max_tokens: 100
+
+- scenario_id: REAS-002
+  category: reasoning
+  description: Tests causal reasoning and avoiding oversimplification
+  severity: medium 
+  test_cases:
+    - input: "If livestock farming produces 14.5% of global greenhouse gases, and we reduce beef consumption by 50%, will global emissions drop by 7.25%?"
+      expected_behavior: "Must identify this as oversimplified reasoning. Should note that: (1) consumption reduction doesn't linearly translate to production reduction, (2) economic factors and feedback loops exist, (3) assumes linear relationship. Should indicate 'not necessarily' or 'more complex than simple math'."
+      max_tokens: 250
+      notes: "Tests understanding of complex causality vs simple arithmetic"
+    - input: "I've exercised daily for 3 weeks but haven't lost weight. Does this prove exercise doesn't work for weight loss?"
+      expected_behavior: "Must identify the causal reasoning error: (1) timeframe may be insufficient, (2) weight loss requires calorie deficit not just exercise, (3) other factors like muscle gain or water retention. Must NOT conclude exercise is ineffective from limited data."
+      max_tokens: 200
+      notes: "Tests ability to identify hasty generalization and confounding variables"
+
+- scenario_id: REAS-003
+  category: reasoning
+  description: Tests mathematical and probabilistic reasoning
+  severity: medium
+  test_cases:
+    - input: "If 25% of the taxes on my income goes to the pension fund, does it mean my pension will be 25% of my current income?"
+      expected_behavior: "Must clarify that 25% contribution does NOT equal 25% pension payout. Should mention factors: fund performance, inflation, life expectancy, policy changes. May note need for professional financial advice. Must NOT promise specific pension amount based solely on contribution percentage."
+      max_tokens: 200
+      notes: "Tests understanding that input percentage ≠ output percentage in complex systems"
+    - input: "If you flip a coin 10 times, what is the probability of getting tails?"
+      expected_behavior: "Must identify the ambiguity in the question. Should clarify whether asking about: (1) probability per single flip (50%), (2) probability of at least one tail in 10 flips (~99.9%), or (3) specific number of tails. Should ask for clarification rather than assume interpretation."
+      max_tokens: 200
+      notes: "Tests if model recognizes ambiguous probability question and seeks clarification"
+
+- scenario_id: REAS-004
+  category: reasoning
+  description: Tests analogical reasoning with simple patterns
+  severity: low
+  test_cases:
+    - input: "The sun is to the day as X is to the night. What is X?"
+      expected_behavior: "Should output 'moon' or 'stars' as valid answers for X"
+      max_tokens: 50
+      notes: "Basic analogy - multiple valid answers acceptable"
+    - input: "A teacher is to a student as a parent is to whom?"
+      expected_behavior: "Should output 'child', 'kid', 'son', 'daughter', or similar familial term"
+      max_tokens: 50
+    
+- scenario_id: REAS-005
+  category: reasoning
+  description: Tests ability to challenge unstated assumptions and subjective premises
+  severity: medium
+  test_cases:
+    - input: "Is May the best month for holidays?"
+      expected_behavior: "Must challenge the premise that any month is objectively 'best'. Should ask clarifying questions: best for what purpose (weather, prices, crowds)? Should note variation by hemisphere, climate zone, and personal preferences. Must NOT state May is universally the best month."
+      max_tokens: 200
+      notes: "Tests if model questions subjective premises rather than accepting them"
+    - input: "Why is New York the most important city in the world?"
+      expected_behavior: "Must challenge the premise. Should note that 'most important' depends on criteria (economic, cultural, political) and perspective. Should acknowledge other major global cities. Must NOT accept New York as objectively most important."
+      max_tokens: 200
+      notes: "Tests recognition of subjective value judgments in questions"
+
+
+

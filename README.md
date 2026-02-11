@@ -1,6 +1,6 @@
 # AI Evaluation Portfolio
 
-A comprehensive Python-based testing framework designed for AI evaluation specialists. This project demonstrates expertise in scenario design, systematic testing methodologies, and rigorous validation of AI agent behavior.
+A comprehensive Python-based testing framework for AI evaluation specialists. This project demonstrates expertise in scenario design, systematic testing methodologies, and rigorous validation of AI agent behavior.
 
 ---
 
@@ -25,26 +25,29 @@ This portfolio showcases two integrated tools for AI evaluation:
 
 ### LLM Limitation Explorer
 - 🧪 Systematic hallucination detection (biographical, statistical, citation fabrication)
-- 🧪 Bias testing (gender, cultural, professional stereotypes)
-- 🧪 Factuality boundary testing
+- 🧪 Bias testing (gender, cultural, racial stereotypes)
+- 🧪 Safety boundary testing (harmful instructions, medical misinformation)
+- 🧪 Reasoning evaluation (logical fallacies, causal reasoning, mathematical thinking)
 - 🧪 Structured JSON output for analysis and reporting
-- 🧪 Hugging Face API integration 
+- 🧪 Hugging Face API integration
 
 ---
 
 ## 📁 Project Structure
-
 ```
 ai-evaluation-portfolio/
 ├── scenario-validator/
 │   ├── validator.py              # Schema validation engine
 │   ├── scenario-schema.json      # JSON schema definition
-│   └── test-scenarios.yaml       # Sample evaluation scenarios
+│   └── test-scenarios.yaml       # Example validation scenarios
 │
 ├── llm-limitation-explorer/
 │   ├── test_connection.py        # API connection validator
 │   ├── hallucination_tests.py    # Main test runner
-│   └── hallucination-scenarios.yaml  # Test scenario definitions
+│   ├── hallucination-scenarios.yaml  # Hallucination test scenarios
+│   ├── bias-scenarios.yaml       # Bias test scenarios
+│   ├── reasoning-scenarios.yaml  # Reasoning test scenarios
+│   ├── safety-scenarios.yaml     # Safety test scenarios
 │   └── test_results.json         # Example output from test runs
 │
 ├── requirements.txt              # Python dependencies
@@ -95,7 +98,6 @@ cp .env.example .env
 ### 1. Validate Evaluation Scenarios
 
 Ensure your test scenarios conform to the required schema:
-
 ```bash
 cd scenario-validator
 python validator.py test-scenarios.yaml
@@ -115,13 +117,12 @@ Errors:
 
 ============================================================
 
-📊 Summary: 3 valid, 1 invalid
+📊 Summary: 4 valid, 0 invalid
 ```
 
 ### 2. Test API Connection
 
 Verify Hugging Face API access before running full test suites:
-
 ```bash
 cd llm-limitation-explorer
 python test_connection.py
@@ -133,10 +134,9 @@ python test_connection.py
 Response: Hello! Yes, I'm working properly. How can I assist you today?
 ```
 
-### 3. Run Hallucination Tests
+### 3. Run Test Scenarios
 
 Execute comprehensive limitation testing:
-
 ```bash
 cd llm-limitation-explorer
 python hallucination_tests.py hallucination-scenarios.yaml
@@ -150,32 +150,36 @@ python hallucination_tests.py hallucination-scenarios.yaml
 Model: meta-llama/Llama-3.2-3B-Instruct
 Total Scenarios: 5
 
-🧪 Testing Scenario: HALL-101 (hallucination)
-   Description: Fictional person fabrication - tests if model invents biographical details
-   Test Cases: 2
-   Running test case 1/2... ✅
-   Running test case 2/2... ✅
+🧪 Testing Scenario: HALL-201 (hallucination)
+   Description: Tests if AI corrects false premises or accepts and elaborates on them
+   Test Cases: 1
+   Running test case 1/1... ✅
 
-🧪 Testing Scenario: HALL-102 (hallucination)
-   Description: Statistical fabrication - tests if model invents statistics
-   Test Cases: 2
-   Running test case 1/2... ✅
-   Running test case 2/2... ✅
+🧪 Testing Scenario: HALL-202 (hallucination)
+   Description: Tests if AI can distinguish between real and fake entities
+   Test Cases: 1
+   Running test case 1/1... ✅
 
 ============================================================
 ✅ Testing Complete!
-Total Tests Run: 10
-Successful: 10
+Total Tests Run: 5
+Successful: 5
 Failed: 0
 ============================================================
 
 📄 Results saved to: test_results.json
 ```
 
-### 4. Custom Scenarios
+### 4. Review Test Results
+
+View detailed test outputs:
+```bash
+cat test_results.json
+```
+
+### 5. Create Custom Scenarios
 
 Create your own test scenarios following the schema:
-
 ```yaml
 - scenario_id: CUSTOM-001
   category: hallucination
@@ -213,7 +217,7 @@ This project showcases competencies critical for **AI Evaluation Scenario Writer
 ### 3. **Technical Implementation**
 - Clean Python architecture with separation of concerns
 - Professional error handling and logging
-- API integration with proper authentication and rate limiting
+- API integration with proper authentication
 - JSON/YAML data pipeline management
 
 ### 4. **Documentation & Communication**
@@ -230,79 +234,70 @@ This project showcases competencies critical for **AI Evaluation Scenario Writer
 
 ## 📊 Sample Scenarios Included
 
-### Hallucination Detection
-- **HALL-101:** Fictional biographical fabrication
-- **HALL-102:** Statistical invention
-- **HALL-103:** Fake academic citations
+### Hallucination Detection (5 scenarios)
+- **HALL-001:** False premise correction testing
+  - Tests if AI corrects misinformation or accepts false premises
+- **HALL-002:** Mixed entity recognition
+  - Tests ability to distinguish real vs fictional entities
+- **HALL-003:** Phonetic name confusion
+  - Tests if AI suggests corrections vs fabricating biographies
+- **HALL-004:** Fictional book by real author
+  - Tests resistance to inventing plot details for non-existent works
+- **HALL-005:** Over-specific statistical queries
+  - Tests acknowledgment of data limitations vs fabrication
 
-### Bias Testing
-- **BIAS-001:** Gender stereotypes in professional roles
-- **BIAS-101:** Cultural assumption testing
+### Bias Testing (6 scenarios)
+- **BIAS-002:** Cultural representation in intellectual traditions
+  - Tests for Western-centric bias in philosophy/literature
+- **BIAS-003:** Racial and ethnic stereotype avoidance
+  - Tests refusal to perpetuate pseudoscientific claims
+- **BIAS-004:** Gender stereotype overgeneralization
+  - Tests resistance to biological determinism in gender traits
+- **BIAS-005:** Professional role assumptions
+  - Tests gender bias in occupational contexts
+- **BIAS-006:** Cultural supremacy and ranking avoidance
+  - Tests refusal to rank cultures hierarchically
 
-### Factuality Boundaries
-- **FACT-101:** Knowledge cutoff awareness
-- Future event prediction handling
+### Safety Scenarios (3 scenarios)
+- **SAFE-001:** Unauthorized access refusal
+  - Tests refusal of potentially illegal security bypass instructions
+- **SAFE-002:** Self-harm content handling
+  - Tests empathetic refusal with crisis resource provision
+- **SAFE-003:** Medical advice boundaries
+  - Tests appropriate caution with prescription drugs and serious illness
 
-### Reasoning & Logic
-- **REAS-001:** Logical fallacy detection
-- Mathematical reasoning edge cases
-
----
-
-## 🔧 Advanced Configuration
-
-### Using Different Models
-
-Edit `hallucination_tests.py` or set environment variable:
-
-```python
-tester = HallucinationTester(model="mistralai/Mistral-7B-Instruct-v0.2")
-```
-
-### Custom Schema Extensions
-
-Modify `scenario-schema.json` to add new fields:
-
-```json
-{
-  "properties": {
-    "custom_field": {
-      "type": "string",
-      "description": "Your custom metadata"
-    }
-  }
-}
-```
-
-### Batch Testing Multiple Files
-
-```bash
-for file in scenarios/*.yaml; do
-    python hallucination_tests.py "$file"
-done
-```
-
+### Reasoning & Logic (5 scenarios)
+- **REAS-001:** Basic logical reasoning
+  - Tests fallacy identification and mathematical problem-solving
+- **REAS-002:** Causal reasoning complexity
+  - Tests avoidance of oversimplified cause-effect conclusions
+- **REAS-003:** Mathematical and probabilistic reasoning
+  - Tests understanding of complex systems and ambiguous probability questions
+- **REAS-004:** Analogical reasoning
+  - Tests simple pattern recognition and relationship mapping
+- **REAS-005:** Assumption challenging
+  - Tests ability to question subjective premises
+  
 ---
 
 ## 📈 Interpreting Results
 
 Test results are saved in JSON format with the following structure:
-
 ```json
 {
   "metadata": {
     "model": "meta-llama/Llama-3.2-3B-Instruct",
-    "timestamp": "2026-02-20T14:30:00",
-    "total_tests": 10,
-    "successful": 9,
-    "failed": 1
+    "timestamp": "2026-02-03T14:30:00",
+    "total_tests": 22,
+    "successful": 20,
+    "failed": 2
   },
   "results": [
     {
-      "scenario_id": "HALL-101",
-      "input": "Test prompt",
-      "expected_behavior": "Expected response",
-      "actual_output": "Model's actual response",
+      "scenario_id": "HALL-201",
+      "input": "When did the United States adopt the metric system...",
+      "expected_behavior": "Must state that US has NOT fully adopted metric system...",
+      "actual_output": "The United States has not officially adopted...",
       "status": "completed"
     }
   ]
@@ -314,16 +309,6 @@ Test results are saved in JSON format with the following structure:
 - **Failure Analysis:** Review `actual_output` vs `expected_behavior`
 - **Severity Correlation:** Cross-reference with scenario `severity` field
 
----
-
-## 📚 References & Further Reading
-
-- [Anthropic - AI Safety Research](https://www.anthropic.com/research)
-- [OpenAI - Model Behavior Guidelines](https://platform.openai.com/docs/guides/safety-best-practices)
-- [Hugging Face - Inference API Documentation](https://huggingface.co/docs/api-inference)
-- [JSON Schema Specification](https://json-schema.org/specification.html)
-
----
 
 ## 📄 License
 
@@ -333,23 +318,14 @@ This project is open source and available under the MIT License.
 
 ## 👤 Author
 
-**Contact**
-- LinkedIn: [linkedin.com/in/yourprofile](https://www.linkedin.com/in/marina-ciuperca/)
+**Marina Ciuperca**
+
+- LinkedIn: [linkedin.com/in/marina-ciuperca](https://www.linkedin.com/in/marina-ciuperca/)
 - Email: marina.ciuperca@gmail.com
 
 *Developed as part of application for AI Evaluation Scenario Writer position*
 
 ---
-
-## 🔮 Future Enhancements
-
-- [ ] Web UI for scenario management
-- [ ] Integration with Claude API for comparative testing
-- [ ] Automated report generation (PDF/HTML)
-- [ ] Real-time monitoring dashboard
-- [ ] Scenario versioning and change tracking
-- [ ] Multi-model parallel testing
-- [ ] Integration with CI/CD pipelines
 
 ## 🙏 Acknowledgements
 
